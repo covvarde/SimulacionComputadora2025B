@@ -1,0 +1,71 @@
+[gd_scene load_steps=13 format=3 uid="uid://cqtymjedmk8t0"]
+
+[ext_resource type="PackedScene" uid="uid://cc4q7nnr1fwns" path="res://crossyroad_godot.glb" id="1_r0du0"]
+[ext_resource type="Script" uid="uid://dhb3chbmi5o5m" path="res://character_body_3d.gd" id="2_cm0pq"]
+[ext_resource type="PackedScene" uid="uid://0d572l0rrkcp" path="res://snail.blend" id="3_fos0i"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_r0du0"]
+
+[sub_resource type="Sky" id="Sky_3dxm6"]
+sky_material = SubResource("ProceduralSkyMaterial_r0du0")
+
+[sub_resource type="Environment" id="Environment_lgr22"]
+background_mode = 2
+sky = SubResource("Sky_3dxm6")
+ambient_light_source = 3
+
+[sub_resource type="CameraAttributesPractical" id="CameraAttributesPractical_trn2v"]
+
+[sub_resource type="Compositor" id="Compositor_cm0pq"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_03owx"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wkp8b"]
+albedo_color = Color(0, 0.03137255, 1, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_r3fl7"]
+size = Vector3(24.387115, 1.8234558, 25.134628)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_a0tk4"]
+size = Vector3(1.414444, 2.1228828, 2.9846582)
+
+[node name="Main" type="Node3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.020341873, 0, 0)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_lgr22")
+camera_attributes = SubResource("CameraAttributesPractical_trn2v")
+compositor = SubResource("Compositor_cm0pq")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.011082573, 0.9999386, 0, -0.9999386, 0.011082573, 0, 13.542021, -0.11807782)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="."]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D"]
+transform = Transform3D(25, 0, 0, 0, 1.5, 0, 0, 0, 25, 0, -0.08115482, 0)
+mesh = SubResource("BoxMesh_03owx")
+skeleton = NodePath("")
+surface_material_override/0 = SubResource("StandardMaterial3D_wkp8b")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D"]
+shape = SubResource("BoxShape3D_r3fl7")
+
+[node name="crossyroad_godot" parent="StaticBody3D/CollisionShape3D" instance=ExtResource("1_r0du0")]
+
+[node name="CharacterBody3D" type="CharacterBody3D" parent="."]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 1.3190832, -10.902)
+script = ExtResource("2_cm0pq")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CharacterBody3D"]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
+shape = SubResource("BoxShape3D_a0tk4")
+
+[node name="snail" parent="CharacterBody3D/CollisionShape3D" instance=ExtResource("3_fos0i")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -0.047913104, -1.2167125, -0.28769493)
+
+[node name="Camera" parent="CharacterBody3D/CollisionShape3D/snail" index="2"]
+transform = Transform3D(-0.9755345, 0.09775131, -0.19691873, 0, 0.8957118, 0.44463515, 0.21984608, 0.43375698, -0.8737977, -8.371814, 16.273247, -24.448645)
+
+[editable path="StaticBody3D/CollisionShape3D/crossyroad_godot"]
+[editable path="CharacterBody3D/CollisionShape3D/snail"]
